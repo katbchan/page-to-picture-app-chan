@@ -1,0 +1,18 @@
+{{> header}}
+<main>
+  <section class="hero">
+    <h1 class="page-title">Welcome to <i>Page to Picture 📚🎬</i></h1>
+    <p class="intro">Track your reading journey and explore film adaptations of your favorite books.</p>
+    <hr>
+    {{#if isLoggedIn}}
+      <h3>Hello,{{username}}</h3>
+      <p>
+        <a href="/library">📚 Your Library</a> | 
+        <a href="/search/books">🔍 Search for a Book</a>
+      </p>
+    {{else}}
+     <h2>You are browsing as a guest.</h2>
+     <p><a href="/search/books">🔍 Search for a Book</a></p>
+    {{/if}}
+  </section>
+</main>

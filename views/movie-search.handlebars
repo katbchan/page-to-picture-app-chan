@@ -1,0 +1,38 @@
+{{> header}}
+<main class="search-page">
+    <h1 class="page-title">Search Movie Adaptations</h1>
+    
+    <form class="search-form" action="/api/books/{{bookId}}/search/movies" method="GET">
+        <input type="text" name="query" placeholder="Search for movie adaptations..." value="{{query}}">
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    {{#if error}}
+        <div class="error-message">{{error}}</div>
+    {{/if}}
+
+    <div class="search-results">
+        {{#each movies}}
+            <div class="movie-result">
+                {{#if poster}}
+                    <img src="{{poster}}" alt="{{title}}" class="movie-poster">
+                {{/if}}
+                <div class="movie-details">
+                    <h2>{{title}}</h2>
+                    <p class="director">Directed by {{director}}</p>
+                    <p class="year">Released: {{year}}</p>
+                    <p class="plot">{{plot}}</p>
+                    <form action="/api/books/{{../bookId}}/movies" method="POST">
+                        <input type="hidden" name="title" value="{{title}}">
+                        <input type="hidden" name="director" value="{{director}}">
+                        <input type="hidden" name="year" value="{{year}}">
+                        <input type="hidden" name="plot" value="{{plot}}">
+                        <input type="hidden" name="poster" value="{{poster}}">
+                        <input type="hidden" name="imdbID" value="{{imdbID}}">
+                        <button type="submit" class="btn">Add to Book</button>
+                    </form>
+                </div>
+            </div>
+        {{/each}}
+    </div>
+</main>

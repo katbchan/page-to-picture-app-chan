@@ -1,0 +1,17 @@
+<header>
+  <a class="site-logo" href="/">
+  Page to Picture 📚🎬
+  </a>
+  
+  <nav>
+  {{#if isLoggedIn}}
+      <a href="/search/books">Search Books</a>
+      <a href="/library"> Book Library</a>
+      <a href="/api/logout">Logout</a>
+    {{else}}
+      <a href="/search/books">Search Books</a>
+      <a href="/login">Login</a>
+      <a href="/signup">Sign Up</a>
+    {{/if}}
+  </nav>
+</header>

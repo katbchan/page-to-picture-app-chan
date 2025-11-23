@@ -1,0 +1,77 @@
+{{> header}}
+<main class="book-detail">
+    {{#if error}}
+        <div class="error-message">{{error}}</div>
+    {{/if}}
+
+    <div class="book-header">
+        {{#if book.thumbnail}}
+            <img src="{{book.thumbnail}}" alt="{{book.title}}" class="book-cover-large">
+        {{/if}}
+        <div class="book-meta">
+            <h1>{{book.title}}</h1>
+            <p class="author">by {{book.author}}</p>
+            <p class="published">Published: {{book.published_date}}</p>
+            <p class="description">{{book.description}}</p>
+            <a href="/book/{{book.id}}/search/movies" class="btn">Search More Movies</a>
+        </div>
+    </div>
+
+    {{#if movies.length}}
+    <section class="movie-adaptations">
+    <h2>Movie Adaptations</h2>
+    <div class="movies-grid">
+        {{#each movies}}
+            <div class="movie-card">
+                {{#if poster}}
+                    <img src="{{poster}}" alt="{{title}}" class="movie-poster">
+                {{/if}}
+                <div class="movie-info">
+                    <h3>{{title}}</h3>
+                    <p class="director">Directed by {{director}}</p>
+                    <p class="year">Released: {{year}}</p>
+                    <p class="plot">{{plot}}</p>
+                    <form action="/api/books/{{../book.id}}/movies/{{id}}/delete" method="POST" onsubmit="return confirm('Are you sure you want to remove this movie?')">
+                        <button type="submit" class="btn">Remove Adaption</button>
+                    </form>
+                </div>
+            </div>
+        {{/each}}
+    </div>
+</section>
+{{/if}}
+
+    {{#if suggestedMovies.length}}
+    <section class="suggested-movies">
+        <h2>Suggested Movie Adaptations</h2>
+        <p>We found these movies that might be adaptations of "{{book.title}}"</p>
+
+        <div class="movies-grid">
+            {{#each suggestedMovies}}
+                <div class="movie-card">
+                    {{#if poster}}
+                        <img src="{{poster}}" alt="{{title}}" class="movie-poster">
+                    {{/if}}
+                    <div class="movie-info">
+                        <h3>{{title}}</h3>
+                        <p class="director">Directed by {{director}}</p>
+                        <p class="year">Released: {{year}}</p>
+                        <p class="plot">{{plot}}</p>
+                        <form action="/api/books/{{../book.id}}/movies" method="POST">
+                            <input type="hidden" name="title" value="{{title}}">
+                            <input type="hidden" name="director" value="{{director}}">
+                            <input type="hidden" name="year" value="{{year}}">
+                            <input type="hidden" name="plot" value="{{plot}}">
+                            <input type="hidden" name="poster" value="{{poster}}">
+                            <input type="hidden" name="imdbID" value="{{imdbID}}">
+                            <button type="submit" class="btn">Add Adaption to Book</button>
+                        </form>
+                    </div>
+                </div>
+            {{/each}}
+        </div>
+    </section>
+    {{/if}}
+
+</main>
+
